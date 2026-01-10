@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import Home from '../views/Home.vue'
+import Home from '../views/HomeView.vue'
 import Breathing from '../views/Breathing.vue'
 import Wellness from '../views/Wellness.vue'
 import AiSupport from '../views/AiSupport.vue'

@@ -1,7 +1,7 @@
 # Mental Health & Wellness Companion
 
 ## Team Members
-- Name 1 – Role
+- Raven Robles – Developer
 - Name 2 – Role
 
 ## Project Description
