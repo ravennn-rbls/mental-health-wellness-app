@@ -1,35 +1,219 @@
-@import './base.css';
+/* Import friendly rounded font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
 
-#app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  font-weight: normal;
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background: #fffafc;
+  color: #333;
 }
 
-a,
-.green {
+.page-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.breathing-card {
+  text-align: center;
+}
+
+.exercise-title {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.exercise-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem 0;
+}
+.exercise-steps li {
+  margin: 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.exercise-note {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.start-btn {
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.start-btn:hover {
+  background: #059669;
+}
+
+h1, h2 {
+  font-weight: 600;
+  color: #6a0572;
+}
+
+.btn {
+  background: #ffb5a7;
+  color: #333;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  background: #f08080;
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.card {
+  background: linear-gradient(135deg, #d8f3dc, #ffe4ec);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin: 1rem 0;
+  text-align: center;
+}
+
+/* Breathing circle animation */
+.breathing-circle {
+  width: 140px;
+  height: 140px;
+  margin: 1.5rem auto;
+  border-radius: 50%;
+  background: #a2d2ff;
+  opacity: 0.9;
+  transition: transform 0.3s ease;
+}
+
+/* Triggered breathing cycle (4s inhale, 7s hold, 8s exhale) */
+.breathing-circle.animate {
+  animation: breatheCycle 19s ease-in-out infinite;
+}
+
+@keyframes breatheCycle {
+  0%   { transform: scale(1); }        /* start */
+  21%  { transform: scale(1.5); }      /* inhale (4s) */
+  58%  { transform: scale(1.5); }      /* hold (5s) */
+  100% { transform: scale(1); }        /* exhale (8s) */
+}
+
+/* Breathing text prompts */
+.breathing-prompt {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #6a0572;
+  margin-top: 1rem;
+  min-height: 1.5rem; /* reserve space so text doesn’t jump */
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(90deg, #ffb5a7, #cdb4db, #a2d2ff);
+  padding: 1rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.navbar ul {
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  margin: 0;
+  padding: 0;
+}
+.navbar li a {
   text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
+  color: #333;
+  font-weight: 600;
+}
+.navbar li a i {
+  margin-right: 6px;
 }
 
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+/* Footer */
+footer {
+  background: #cdb4db;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 20px;
+  margin-top: 2rem;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+/* Chat bubbles */
+.message.user .bubble {
+  background: #d8f3dc;
+  border-radius: 25px 25px 5px 25px;
+}
+.message.ai .bubble {
+  background: #cdb4db;
+  border-radius: 25px 25px 25px 5px;
+}
+
+
+/* Typing indicator pastel dots */
+.typing span {
+  background: #ffb5a7;
+}
+.typing span:nth-child(2) { background: #cdb4db; }
+.typing span:nth-child(3) { background: #a2d2ff; }
+
+/* Fade-in + slide-up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+/* Apply to cards, sections, chat bubbles */
+.card, .hero, .chat-box, .profile-header {
+  opacity: 0;
+  animation: fadeUp 0.6s ease forwards;
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
+/* Staggered animation for multiple items */
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+
+/* Chat bubbles fade-in */
+.message .bubble {
+  opacity: 0;
+  animation: fadeUp 0.4s ease forwards;
+}
+.message.user .bubble { animation-delay: 0.1s; }
+.message.ai .bubble { animation-delay: 0.2s; }
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page {
+    padding: 1rem;
+  }
+  h1, h2 {
+    font-size: 1.4rem;
+  }
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+  .navbar ul {
+    flex-direction: column;
+    gap: 1rem;
   }
 }
