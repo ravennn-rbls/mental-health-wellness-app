@@ -85,10 +85,17 @@ async function askAI() {
 
   loading.value = true
   try {
-    const msg = await getAiMessage(
-      `Give a supportive message for someone who feels ${category.value}: ${mood.value}`,
-      offlineMode.value
-    )
+    let msg
+    if (offlineMode.value) {
+      // Use fallback messages if offline mode is enabled
+      msg = fallbackMessages[Math.floor(Math.random() * fallbackMessages.length)]
+    } else {
+      // Otherwise always call Groq AI
+      msg = await getAiMessage(
+        `Give a supportive message for someone who feels ${category.value}: ${mood.value}`
+      )
+    }
+
     aiMessage.value = msg
     history.value.push({ mood: mood.value, category: category.value, response: msg, reaction: null })
     mood.value = "" // reset input

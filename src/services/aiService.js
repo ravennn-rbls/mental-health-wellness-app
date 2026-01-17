@@ -3,6 +3,8 @@ import { fallbackMessages } from './fallbackMessages'
 // ⚠️ In a real app, use environment variables (import.meta.env.VITE_GROQ_API_KEY)
 const API_KEY = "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" // Replace with your Groq API Key
 
+
+
 export async function getAiMessage(prompt, offlineMode = false) {
   try {
     if (offlineMode) {
