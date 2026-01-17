@@ -8,7 +8,7 @@
     </button>
 
     <!-- Navigation links -->
-    <ul :class="{ open: menuOpen }">
+    <ul :class="{ open: menuOpen }" class="nav-links">
       <li><router-link to="/" @click="closeMenu">Home</router-link></li>
       <li><router-link to="/breathing" @click="closeMenu">Breathing</router-link></li>
       <li><router-link to="/wellness" @click="closeMenu">Wellness</router-link></li>
@@ -34,7 +34,7 @@ function closeMenu() {
 <style scoped>
 .navbar {
   background: linear-gradient(90deg, #3b82f6, #10b981);
-  padding: 1rem;
+  padding: 1rem 2rem;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -48,16 +48,16 @@ function closeMenu() {
   font-size: 1.2rem;
 }
 
-ul {
+.nav-links {
   list-style: none;
   display: flex;
   gap: 1.5rem;
   margin: 0;
   padding: 0;
-  transition: all 0.3s ease;
+  align-items: center;
 }
 
-li a {
+.nav-links li a {
   text-decoration: none;
   color: white;
   font-weight: 600;
@@ -85,7 +85,7 @@ li a {
   .hamburger {
     display: flex;
   }
-  ul {
+  .nav-links {
     position: absolute;
     top: 60px;
     left: 0;
@@ -96,8 +96,9 @@ li a {
     padding: 1rem;
     border-radius: 0 0 12px 12px;
     display: none;
+    text-align: center;
   }
-  ul.open {
+  .nav-links.open {
     display: flex;
   }
 }

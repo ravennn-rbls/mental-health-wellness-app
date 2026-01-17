@@ -1,46 +1,33 @@
 <template>
-  <div class="page breathing">
-    <h2 class="page-title">🌬️ Breathing Exercises</h2>
+  <div class="page">
+    <h1 class="title">🌬️ Breathing Exercises</h1>
+    <p class="subtitle">Practice calm and mindful breathing to reduce stress.</p>
 
-    <div class="card breathing-card">
-      <h3 class="exercise-title">4‑7‑8 Technique</h3>
-      <div class="breathing-circle" ref="circle"></div>
-      <p class="breathing-prompt">{{ currentPrompt }}</p>
+    <h3 class="section-title">4‑7‑8 Technique</h3>
+    <p>{{ currentPrompt }}</p>
 
-      <ul class="exercise-steps">
-        <li>✨ Inhale gently through your nose for <strong>4 seconds</strong></li>
-        <li>⏳ Hold your breath calmly for <strong>7 seconds</strong></li>
-        <li>💨 Exhale slowly through your mouth for <strong>8 seconds</strong></li>
-      </ul>
+    <ul>
+      <li>Inhale through your nose for 4 seconds</li>
+      <li>Hold your breath for 7 seconds</li>
+      <li>Exhale through your mouth for 8 seconds</li>
+    </ul>
 
-      <div class="btn-group">
-        <button class="btn start-btn" @click="startBreathing">Start Exercise</button>
-        <button class="btn stop-btn" @click="stopBreathing">Stop Exercise</button>
-      </div>
+    <div class="btn-group">
+      <button @click="startBreathing">Start Exercise</button>
+      <button @click="stopBreathing">Stop Exercise</button>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, inject, onUnmounted } from 'vue'
+import { ref, onUnmounted } from 'vue'
 
 const currentPrompt = ref('')
-let audio = inject('backgroundAudio') // global audio provided in main.js
 let promptTimer = null
 
 function startBreathing() {
-  const circle = document.querySelector('.breathing-circle')
-  circle.classList.add('animate')
-
-  // Play background audio
-  if (audio) {
-    audio.loop = true
-    audio.play()
-  }
-
-  // Cycle prompts
-  let cycle = ['Inhale…', 'Hold…', 'Exhale…']
-  let timings = [4000, 7000, 8000]
+  const cycle = ['Inhale…', 'Hold…', 'Exhale…']
+  const timings = [4000, 7000, 8000]
   let i = 0
 
   function nextPrompt() {
@@ -54,21 +41,44 @@ function startBreathing() {
 }
 
 function stopBreathing() {
-  const circle = document.querySelector('.breathing-circle')
-  circle.classList.remove('animate')
   currentPrompt.value = ''
-  if (audio) {
-    audio.pause()
-    audio.currentTime = 0
-  }
   if (promptTimer) {
     clearTimeout(promptTimer)
     promptTimer = null
   }
 }
 
-// Ensure audio stops when leaving page
 onUnmounted(() => {
   stopBreathing()
 })
 </script>
+
+<style scoped>
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+.title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+.section-title {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+</style>

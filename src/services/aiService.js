@@ -1,35 +1,38 @@
-// Simple rule-based advice now; replace with API call in Lab 3.
-export async function getAdvice(message) {
-  const input = (message || '').toLowerCase()
+import { fallbackMessages } from './fallbackMessages'
 
-  // Basic keyword routing (non-medical, general wellness tips).
-  if (input.includes('stress') || input.includes('anxious') || input.includes('panic')) {
-    return 'Try the 4-7-8 breathing technique: inhale 4s, hold 7s, exhale 8s. Focus on slow, steady breaths.'
-  }
-  if (input.includes('sad') || input.includes('down') || input.includes('lonely')) {
-    return 'Consider noting three small positives today. Gentle activities like a short walk or calming music can help.'
-  }
-  if (input.includes('tired') || input.includes('exhausted') || input.includes('burnout')) {
-    return 'Take a 5–10 minute break. Stand, stretch, hydrate. A brief reset can restore focus.'
-  }
-  if (input.includes('angry') || input.includes('frustrated')) {
-    return 'Pause and name the feeling. Box breathing (4-4-4-4) and a quick walk can help release tension.'
-  }
+// ⚠️ In a real app, use environment variables (import.meta.env.VITE_GROQ_API_KEY)
+const API_KEY = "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" // Replace with your Groq API Key
 
-  // Default supportive prompt
-  return 'Thank you for sharing. Small steps help—take a breath, a short break, and be kind to yourself.'
+export async function getAiMessage(prompt, offlineMode = false) {
+  try {
+    if (offlineMode) {
+      return fallbackMessages[Math.floor(Math.random() * fallbackMessages.length)]
+    }
+
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${API_KEY}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        model: "llama3-8b-8192",
+        messages: [
+          { role: "system", content: "You are a supportive mental health companion." },
+          { role: "user", content: prompt }
+        ]
+      })
+    })
+
+    const result = await response.json()
+
+    if (result.choices && result.choices[0]?.message?.content) {
+      return result.choices[0].message.content
+    }
+
+    throw new Error("Invalid AI response")
+  } catch (error) {
+    console.warn("AI API failed, using fallback:", error)
+    return fallbackMessages[Math.floor(Math.random() * fallbackMessages.length)]
+  }
 }
-
-// Example API integration (Lab 3):
-// export async function getAdvice(message) {
-//   const res = await fetch('YOUR_AI_ENDPOINT', {
-//     method: 'POST',
-//     headers: {
-//       'Content-Type': 'application/json',
-//       'Authorization': `Bearer ${import.meta.env.VITE_AI_API_KEY}`
-//     },
-//     body: JSON.stringify({ input: message })
-//   })
-//   const data = await res.json()
-//   return data.reply || 'I’m here to support you.'
-// }
