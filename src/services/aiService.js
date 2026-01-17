@@ -1,16 +1,9 @@
-import { fallbackMessages } from './fallbackMessages'
+import { fallbackMessages } from './fallbackMessages.js';
 
-// ⚠️ In a real app, use environment variables (import.meta.env.VITE_GROQ_API_KEY)
-const API_KEY = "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" // Replace with your Groq API Key
+const API_KEY = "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";
 
-
-
-export async function getAiMessage(prompt, offlineMode = false) {
+export async function getAiMessage(prompt) {
   try {
-    if (offlineMode) {
-      return fallbackMessages[Math.floor(Math.random() * fallbackMessages.length)]
-    }
-
     const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
@@ -18,23 +11,25 @@ export async function getAiMessage(prompt, offlineMode = false) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: "llama3-8b-8192",
+        model: "llama-3.1-8b-instant",
         messages: [
           { role: "system", content: "You are a supportive mental health companion." },
           { role: "user", content: prompt }
         ]
       })
-    })
+    });
 
-    const result = await response.json()
+    const result = await response.json();
 
     if (result.choices && result.choices[0]?.message?.content) {
-      return result.choices[0].message.content
+      return result.choices[0].message.content;
     }
 
-    throw new Error("Invalid AI response")
+    throw new Error("Invalid AI response");
+
   } catch (error) {
-    console.warn("AI API failed, using fallback:", error)
-    return fallbackMessages[Math.floor(Math.random() * fallbackMessages.length)]
+    console.warn("AI API failed, using fallback:", error);
+    const random = fallbackMessages[Math.floor(Math.random() * fallbackMessages.length)];
+    return random;
   }
 }
